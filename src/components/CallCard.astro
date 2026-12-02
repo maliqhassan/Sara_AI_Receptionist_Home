@@ -1,0 +1,47 @@
+---
+// One example call, the way Sara handles it: out of hours, booked straight into the diary.
+// Based on Sara's real booking conversation (shortened: she also checks date of birth for new patients).
+const lines: { who: "sara" | "caller"; text: string }[] = [
+  { who: "sara", text: "Thank you for calling the clinic. I'm Sara, the clinic's virtual assistant. This call is recorded. How can I help you today?" },
+  { who: "caller", text: "Hi, could I book an acne consultation? Thursday morning if possible." },
+  { who: "sara", text: "Of course. On Thursday 3 December I have 9 AM, 10 AM or 11:30 free. What time works best for you?" },
+  { who: "caller", text: "Ten, please." },
+  { who: "sara", text: "Lovely. Can I take your name and the best number to reach you on?" },
+  { who: "caller", text: "Hannah Lee, 07700 900123." },
+  { who: "sara", text: "Thank you. So that's an acne consultation on Thursday at 10 AM for Hannah Lee. Shall I go ahead and book that?" },
+  { who: "caller", text: "Yes please." },
+];
+---
+<figure class="call" aria-label="Example call: Sara books an appointment after the clinic has closed" style="margin:0">
+  <div class="call-head">
+    <i class="live" aria-hidden="true"></i>
+    <b>Sara answered</b>
+    <span>21:12, clinic closed</span>
+  </div>
+  <ol>
+    {lines.map((l, i) => (
+      <li class={l.who} style={`animation-delay:${300 + i * 650}ms`}>
+        <span class="who">{l.who === "sara" ? "Sara" : "Caller"}</span>
+        <span class="said">{l.text}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="call-done" style={`animation-delay:${300 + lines.length * 650}ms`}>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+    <span><b>Booked into your diary</b>, Thursday 3 December at 10:00. Your team sees it in the morning.</span>
+  </div>
+</figure>
+<script>
+  // play the call once, when it first comes into view
+  const card = document.querySelector(".call");
+  if (card) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        card.classList.add("play");
+        io.disconnect();
+      }
+    }, { threshold: 0.3 });
+    io.observe(card);
+  }
+</script>

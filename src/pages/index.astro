@@ -1,0 +1,226 @@
+---
+import Base from "../layouts/Base.astro";
+import CallCard from "../components/CallCard.astro";
+import DayLine from "../components/DayLine.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+
+const jobs = [
+  {
+    title: "Books, moves and cancels appointments",
+    text: "Sara checks the free times in your diary, reads the details back to the caller and saves the booking straight into your system. Returning patients are found by their phone number and date of birth.",
+    line: "On Thursday 3 December I have 9 AM, 10 AM or 11:30 free. What time works best for you?",
+  },
+  {
+    title: "Answers the questions your desk hears every day",
+    text: "Parking, opening hours, prices, insurance, what to bring: Sara answers in your clinic's own words. When she doesn't know something, she says so and offers to take a message.",
+    line: "There's a pay-and-display car park on Mill Street, about two minutes' walk away.",
+  },
+  {
+    title: "Takes messages your team can act on",
+    text: "Name, number and what it's about, read back to the caller to make sure it's right. It's on your team's screen within seconds.",
+    line: "So I'll let the team know that Tom, on 07700 900123, would like a call back about his results. Is that right?",
+  },
+  {
+    title: "Knows where her job ends",
+    text: "Sara never gives medical advice. Anyone describing an emergency is told to call 999, and anyone who asks for a person gets a message through to your team.",
+    line: "I'm not able to give medical advice, but I can ask one of our clinicians to call you back.",
+  },
+];
+
+const data = [
+  ["Callers always know", "Sara tells every caller she's a virtual assistant and that the call is recorded, before anything else."],
+  ["Recordings don't pile up", "Call transcripts are deleted automatically after 90 days, or sooner if you choose. Callers can ask not to be recorded."],
+  ["No outside AI companies", "Sara runs on our own servers. Calls are never sent to third-party AI services or used to train anyone's models."],
+  ["Each clinic kept apart", "Every clinic's calls, messages and bookings are stored separately. Your team's logins only ever see your clinic."],
+  ["Hosted in the UK", "Patient data stays on servers in the United Kingdom."],
+  ["A proper agreement", "Every clinic signs a data processing agreement with us before Sara answers a single call."],
+];
+
+const steps = [
+  ["Tell us about your clinic", "A short form, then a call about how your phones work today."],
+  ["Hear Sara as your clinic", "We set up a demo with your name, treatments and opening hours, and you ring it."],
+  ["Set-up week", "We load your answers and connect your phone and diary. Your team gets their logins."],
+  ["Testing", "Sara takes out-of-hours calls only while you watch every call on the dashboard."],
+  ["Go live", "Sara answers whenever your team can't: busy lines, lunchtimes, evenings and weekends."],
+];
+
+const faqs = [
+  ["Will patients know they're talking to an AI?", "Yes. Sara says so at the start of every call, along with the recording notice."],
+  ["What if a patient wants to speak to a person?", "Sara takes a message with their name, number and reason, and your team sees it on the dashboard within seconds, ready to call back."],
+  ["Does she give medical advice?", "No. Sara books, answers practical questions and takes messages. Clinical questions go to your clinicians as a message, and anyone describing an emergency is told to call 999."],
+  ["What if she mishears something?", "Sara reads back names, phone numbers, dates and times before she books anything, and the caller can correct her. Every call has a transcript, so your team can check exactly what was said."],
+  ["Do we have to change our phone number or booking system?", "No. You keep your number and forward calls to Sara when you're busy, after a few rings, or out of hours. Sara works with your existing booking system: tell us which one you use."],
+  ["How much does it cost?", "It depends on the size of your clinic and how many calls you get. We'll give you a clear monthly price after the demo, before you commit to anything."],
+];
+---
+<Base title="Sara: AI receptionist for UK clinics"
+      description="Sara answers your clinic's phone when your team can't: she books appointments into your diary, answers patients' questions and takes messages, day and night.">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Every call to your clinic answered. Including the ones at nine at night.</h1>
+        <p class="lede">Sara is an AI receptionist for UK private clinics. She books appointments into your diary,
+          answers patients' questions and takes messages for your team, on the number you already have.</p>
+        <div class="actions">
+          <a class="btn primary" href="/demo">Book a demo</a>
+          <a class="btn plain" href="#how">See what Sara does</a>
+        </div>
+        <p class="hero-note"><i aria-hidden="true"></i>Built for UK clinics, with patient data kept in the UK.</p>
+      </div>
+      <CallCard />
+    </div>
+  </section>
+
+  <section class="night" aria-labelledby="night-h">
+    <div class="wrap">
+      <h2 id="night-h">Patients ring when it suits them, not when you're open.</h2>
+      <p class="section-intro">Before work, at lunchtime and in the evening is when people finally get round to
+        booking. If nobody answers, some won't leave a voicemail. They'll try another clinic instead.</p>
+      <DayLine />
+      <div class="windows">
+        <div>
+          <h3>Before the doors open</h3>
+          <p>Sara answers from the first call of the day, so the morning starts with bookings, not voicemails.</p>
+        </div>
+        <div>
+          <h3>When every line is busy</h3>
+          <p>Calls that would ring out while your team is with patients go to Sara instead of an engaged tone.</p>
+        </div>
+        <div>
+          <h3>Evenings and weekends</h3>
+          <p>Bookings made at night are in your diary by morning, and messages are waiting with everything you need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">What Sara does on a call</h2>
+      <p class="section-intro">The same things your front desk does, in your clinic's words, with every detail checked back.</p>
+      <div class="jobs">
+        {jobs.map((j) => (
+          <div class="job">
+            <div>
+              <h3>{j.title}</h3>
+              <p>{j.text}</p>
+            </div>
+            <p class="line"><b>Sara</b>{j.line}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="team" aria-labelledby="team-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="team-h">Your team sees every call</h2>
+        <p class="section-intro">A dashboard made for a busy front desk: what happened today, who needs a call back,
+          and what Sara couldn't answer yet.</p>
+        <ul class="team-points">
+          <li><b>Messages to call back</b><span>One click to ring the patient, one to mark it done, with a note for colleagues.</span></li>
+          <li><b>Every call, word for word</b><span>Read exactly what was said on any call, and everything a patient has called about before.</span></li>
+          <li><b>Sara gets better with you</b><span>When patients ask something Sara doesn't know, the dashboard tells you what to add.</span></li>
+        </ul>
+      </div>
+      <figure style="margin:0">
+        <div class="screen">
+          <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <picture>
+            <source media="(max-width: 700px)" srcset="/images/dashboard-today-small.webp" />
+            <img src="/images/dashboard-today.webp" width="2720" height="1720" loading="lazy" decoding="async"
+                 alt="The clinic dashboard: today's calls on a timeline across opening hours, two messages waiting, and calls for the last seven days." />
+          </picture>
+        </div>
+        <figcaption class="small figure-note">The real dashboard, shown with an example clinic.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="fit" aria-labelledby="fit-h">
+    <div class="wrap">
+      <h2 id="fit-h">Works with what you already have</h2>
+      <p class="section-intro">No new phone number and no new booking system. Sara fits around the way your clinic already works.</p>
+      <div class="fit">
+        <div>
+          <h3>Your phone number</h3>
+          <p>Patients keep ringing the number they know. You choose when calls go to Sara:</p>
+          <ul>
+            <li>when every line is busy</li>
+            <li>when nobody picks up after a few rings</li>
+            <li>outside opening hours</li>
+            <li>or always, with your team as back-up</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Your booking system</h3>
+          <p>Sara books straight into the practice management system you already use, so appointments appear
+            in the same diary as everyone else's.</p>
+          <p>If your system can't connect directly, Sara takes the booking request and your team confirms it
+            with one click.</p>
+          <p class="small">Tell us which system you use when you get in touch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="data" aria-labelledby="data-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="data-h">Built for patient data from the first line</h2>
+        <p class="section-intro">Your patients' calls are health information. Sara was designed around UK GDPR,
+          not adapted to it afterwards.</p>
+      </div>
+      <ul class="data-list">
+        {data.map(([t, d]) => (
+          <li>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+            <b>{t}</b><span>{d}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <h2 id="start-h">From first call to live in about two weeks</h2>
+      <ol class="steps">
+        {steps.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions clinics ask us</h2>
+      <div class="faq">
+        {faqs.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="enquire" id="demo" aria-labelledby="demo-h">
+    <div class="wrap">
+      <div class="enquire-aside">
+        <h2 id="demo-h">Hear Sara answer as your clinic</h2>
+        <p class="section-intro">Tell us a little about your clinic and we'll set up a demo with your name, your
+          treatments and your opening hours. Then you ring it.</p>
+        <ul>
+          <li>We reply within one working day</li>
+          <li>The demo takes about 20 minutes</li>
+          <li>No commitment and no card details</li>
+        </ul>
+      </div>
+      <EnquiryForm />
+    </div>
+  </section>
+</Base>

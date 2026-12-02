@@ -1,0 +1,67 @@
+---
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/public-sans";
+import "../styles/global.css";
+import { nav, site } from "../site";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/images/og.png", Astro.site)} />
+    <meta name="theme-color" content="#f5f7f6" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${site.product}, home`}><b>{site.product}</b><span>{site.tagline}</span></a>
+        <nav aria-label="Main">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+        <a class="btn primary" href="/demo">Book a demo</a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div>
+          <div>© {year} {site.company}{site.companyNumber && `. Registered in England and Wales, company number ${site.companyNumber}`}{site.address && `. ${site.address}`}</div>
+          {site.icoNumber && <div>ICO registration {site.icoNumber}</div>}
+        </div>
+        <nav aria-label="Footer">
+          <a href="/demo">Book a demo</a>
+          <a href="/privacy">Privacy notice</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      // a hairline under the header once the page scrolls
+      const head = document.querySelector(".site-head");
+      const onScroll = () => head?.classList.toggle("scrolled", window.scrollY > 8);
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    </script>
+  </body>
+</html>

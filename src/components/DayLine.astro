@@ -1,0 +1,47 @@
+---
+// An illustrative day of calls to a clinic, across all 24 hours, with the opening hours shaded.
+// Same idea as the day line in the clinic dashboard. Illustration, not data - the page says so.
+type Kind = "booked" | "question" | "message" | "moved";
+const COLOURS: Record<Kind, { label: string; colour: string }> = {
+  booked: { label: "Booked", colour: "#5cc08a" },
+  moved: { label: "Moved", colour: "#ad8fdb" },
+  message: { label: "Message for the team", colour: "#e3a93e" },
+  question: { label: "Question answered", colour: "#86a8ea" },
+};
+const calls: [string, Kind][] = [
+  ["06:52", "booked"], ["07:31", "question"], ["08:04", "booked"], ["08:22", "message"], ["08:47", "question"],
+  ["09:06", "booked"], ["09:24", "question"], ["09:41", "moved"], ["10:15", "booked"], ["10:52", "question"],
+  ["11:30", "message"], ["12:08", "booked"], ["12:21", "question"], ["12:44", "booked"], ["13:05", "question"],
+  ["13:38", "moved"], ["14:20", "booked"], ["15:02", "question"], ["15:47", "booked"], ["16:30", "message"],
+  ["17:12", "question"], ["17:41", "booked"], ["18:05", "booked"], ["18:33", "question"], ["19:10", "booked"],
+  ["19:48", "message"], ["20:26", "question"], ["21:12", "booked"], ["21:55", "moved"], ["22:40", "question"],
+];
+const OPEN = 9 * 60, CLOSE = 17 * 60 + 30;
+const min = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+const pos = (m: number) => `${(m / (24 * 60)) * 100}%`;
+const outside = calls.filter(([t]) => min(t) < OPEN || min(t) >= CLOSE).length;
+const ticks = Array.from({ length: 9 }, (_, i) => i * 3);
+---
+<figure class="dayline" style="margin-top:56px" aria-labelledby="dl-cap">
+  <div class="dl-track" role="img"
+       aria-label={`Illustration: ${calls.length} calls across a day, ${outside} of them while the clinic is closed.`}>
+    <div class="dl-open" style={`left:${pos(OPEN)};width:${pos(CLOSE - OPEN)}`}><span>Front desk open</span></div>
+    {ticks.map((h, i) => (
+      <div class={`dl-hour${i % 2 ? " minor" : ""}`} style={`left:${pos(h * 60)}`}>
+        <span>{String(h).padStart(2, "0")}:00</span>
+      </div>
+    ))}
+    <div class="dl-hour" style="left:100%"><span>24:00</span></div>
+    {calls.map(([t, k]) => (
+      <span class={`dl-mark${min(t) < OPEN || min(t) >= CLOSE ? " out" : ""}`}
+            style={`left:${pos(min(t))};background:${COLOURS[k].colour}`} title={`${t}: ${COLOURS[k].label}`}></span>
+    ))}
+  </div>
+  <figcaption id="dl-cap" class="dl-legend">
+    {(Object.keys(COLOURS) as Kind[]).map((k) => (
+      <span><i style={`background:${COLOURS[k].colour}`}></i>{COLOURS[k].label}</span>
+    ))}
+    <span><i class="band"></i>Opening hours</span>
+    <span>An illustration of a typical pattern, not a real clinic's calls.</span>
+  </figcaption>
+</figure>

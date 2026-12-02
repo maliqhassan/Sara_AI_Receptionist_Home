@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+---
+<Base title="Book a demo of Sara, the AI receptionist for clinics"
+      description="Tell us about your clinic and we'll set up a demo of Sara answering as your clinic, with your treatments and opening hours.">
+  <section class="enquire" style="padding-top:72px" aria-labelledby="demo-h">
+    <div class="wrap">
+      <div class="enquire-aside">
+        <h1 id="demo-h" style="font-size:clamp(2.4rem,4.4vw,3.4rem)">Hear Sara answer as your clinic</h1>
+        <p class="lede">We'll set up a demo with your clinic's name, treatments and opening hours. Then you ring it
+          and try to catch her out.</p>
+        <h2 style="font-size:1.3rem;margin-top:40px">What happens next</h2>
+        <ul>
+          <li>We reply within one working day to find a time</li>
+          <li>A 20-minute call about how your phones work today</li>
+          <li>You ring your demo, then decide. No commitment and no card details</li>
+        </ul>
+      </div>
+      <EnquiryForm />
+    </div>
+  </section>
+</Base>

@@ -1,18 +1,21 @@
 # Larkspur: the public website
 
-The marketing website for Larkspur and Sara, its AI receptionist for UK clinics: home page with a **live call
-with Sara** in the browser, "Book a demo" page with the enquiry form, and the privacy notice for that form.
+The marketing website for Larkspur and Sara, its AI receptionist for UK clinics: the home page with a **live call
+with Larkspur's own AI agent** in the browser, pricing, "Book a demo" with the enquiry form, and the privacy notice.
+
+Built with Next.js (App Router) + TypeScript, Tailwind CSS v4, `motion` for animation and `lucide-react` icons.
+It is exported as plain files, so it needs no server of its own.
 
 It is one of three projects:
 
 | Project | What it is | Who uses it |
 |---|---|---|
 | **this repo** | public website + enquiry form | anyone |
-| back office (next) | enquiries, customers, routing numbers, clinic setup | you and your team |
-| `ai_receptionist` | Sara herself + the clinic dashboard (all patient data) | clinics |
+| back office | enquiries, customers, routing numbers, clinic setup | you and your team |
+| `ai_receptionist` | Sara herself + the clinic portal (all patient data) + `web_demo.py` (the website call) | clinics |
 
-The website holds **no patient data** and has only one connection to anything else: the enquiry form sends
-each enquiry to the back office.
+The website holds **no patient data**. It talks to two things: the enquiry form sends each enquiry to the back
+office, and "Talk to Larkspur" opens a voice call with the Sara platform's `web_demo.py`.
 
 ## Run it
 
@@ -20,33 +23,35 @@ Needs Node.js 20+.
 
 ```
 npm install
-npm run dev        # http://localhost:4321 - updates as you save
-npm run build      # checks the code, then builds the finished site into dist/
-npm run preview    # serves dist/ to check the build
+npm run dev        # http://localhost:3000 - updates as you save
+npm run build      # builds the finished site into out/
+npm start          # serves out/ to check the build
 ```
 
 ## Put it online
 
-`npm run build` makes plain files in `dist/`. Any static host can serve them (for example Cloudflare Pages,
+`npm run build` makes plain files in `out/`. Any static host can serve them (for example Cloudflare Pages,
 Netlify or a UK web server). Settings on the host:
 
-- build command `npm run build`, output folder `dist`
-- environment variables (see `.env.example`):
-  - `SITE_URL`: the site's address, e.g. `https://www.yourdomain.co.uk`
-  - `PUBLIC_ENQUIRY_URL`: the back office's enquiry address. Until it's set, the form asks visitors to
+- build command `npm run build`, output folder `out`
+- environment variables (see `.env.example`), set before building:
+  - `NEXT_PUBLIC_SITE_URL`: the site's address, e.g. `https://www.larkspur.co.uk`
+  - `NEXT_PUBLIC_ENQUIRY_URL`: the back office's enquiry address. Until it's set, the form asks visitors to
     email you instead (it never pretends an enquiry was sent).
-  - `PUBLIC_DEMO_CALL_URL`: the live demo call, i.e. the Sara platform's `web_demo.py` at
+  - `NEXT_PUBLIC_DEMO_CALL_URL`: the live call, i.e. the Sara platform's `web_demo.py` at
     `https://<sara address>/api/demo-call`. Until it's set, the call panel says the live line opens soon.
     On the Sara platform, set `SARA_DEMO_ORIGINS` to this website's address.
 
 ## Before launch
 
-- `src/site.ts`: company name, number, address, contact email, ICO registration number
-- `src/pages/privacy.astro`: have the privacy notice checked; confirm the 24-month retention period
+- `src/lib/site.ts`: company name, number, address, contact email, ICO registration number
+- `src/lib/content.ts`: the prices are PLACEHOLDERS - set real ones here AND in the Sara platform's
+  `clinics/website_demo.py` ("pricing" topic), so the website and the phone agent say the same thing
+- `src/app/privacy/page.tsx`: have the privacy notice checked; confirm the 24-month retention period
 - Claims to confirm are true on launch day:
-  - "Hosted in the UK" (home page): the Sara server must be in the UK
-  - "From first call to live in about two weeks"
-  - "We reply within one working day", "the demo takes about 20 minutes", "no commitment and no card details"
+  - "Hosted in the UK" and "No outside AI companies": the Sara server must be in the UK, with no outside AI service
+  - "Live in about two weeks", "2 callers at once", "transcripts deleted after 90 days"
+  - "We reply within one working day", "a 20-minute call", "no commitment and no card details"
 
 ## The enquiry the form sends
 
@@ -77,27 +82,27 @@ see: if it's filled in, it was a bot, and nothing is sent.
 ## Where things are
 
 ```
-src/site.ts                    company details + navigation (edit these first)
-src/styles/global.css          the whole design: colours, type, layout
-src/layouts/Base.astro         page frame: header, footer, social sharing tags
-src/pricing.ts                 the plans (PLACEHOLDER prices: set real ones here and in the Sara platform's
-                               clinics/website_demo.py so the phone agent says the same)
-src/pages/pricing.astro        the pricing page
-src/components/Logo.astro      the Larkspur logo (voice mark + name); same mark as public/favicon.svg
-src/components/LiveCall.astro  the live call with Sara (hero + pop-up): microphone, WebRTC, voice bars
-src/components/CallLauncher.astro  "Talk to Sara" button on every page, opens the call in a pop-up
-src/components/DayLine.astro   the 24-hour strip of calls
-src/components/EnquiryForm.astro   the demo form (fields = the contract above)
-src/pages/                     index (home), demo, privacy, 404, robots.txt
-public/images/                 dashboard screenshot (fictional clinic, Ofcom drama numbers), sharing image
+src/lib/site.ts              company details, navigation, the two addresses above (edit these first)
+src/lib/content.ts           ALL the words on the site, plus the plans and prices
+src/app/globals.css          colours, fonts, textures, page transition (the design tokens)
+src/app/layout.tsx           page frame: navigation, footer, progress bar, phone action bar, call pop-up
+src/app/page.tsx             the home page: the order of its sections
+src/app/pricing|demo|privacy the other pages; not-found.tsx is the 404 page
+src/components/motion.tsx    the animation pieces every section uses (Reveal, SplitText, Counter, Magnetic...)
+src/components/Chrome.tsx    reduced motion, scroll progress bar, phone action bar, the call pop-up
+src/components/LiveCall.tsx  the live call with Larkspur's AI agent: microphone, WebRTC, voice bars
+src/components/home/         the home page sections (hero, call demo, how it works, ...)
+src/components/ContactForm.tsx  the demo form (fields = the contract above)
+public/images/               portal screenshot (fictional clinic, Ofcom drama numbers), sharing image
 ```
 
 ## Design notes
 
-- Larkspur colours from the flower: deep indigo ink, one blue-violet for actions, a green stem for "live".
-- Fonts (Instrument Serif, Hanken Grotesk) are bundled with the site, not loaded from a font company, so visitors'
-  browsers never contact a third party. No cookies, no trackers.
-- The only motion is Sara's voice bars: a gentle idle movement, and her real voice level during a call.
-  None at all for visitors who turn off animations.
+- Larkspur colours: deep indigo ink, a blue-violet "signal" for actions, and the flower's green stem as the accent.
+  Dark and light sections alternate down the page.
+- Fonts (Space Grotesk for headings, Inter for text) are bundled with the site, not loaded from a font company,
+  so visitors' browsers never contact a third party. No cookies, no trackers.
+- Every animation respects the visitor's "reduce motion" setting: things appear without moving, the example
+  call shows all its steps at once, and the moving strips stand still.
 - The live call uses the visitor's microphone only after they press Start, and nothing is kept.
-- No made-up testimonials, logos or statistics. The day line is labelled as an illustration.
+- No made-up testimonials, logos or statistics. Example calls and the day strip are labelled as illustrations.

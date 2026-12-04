@@ -6,7 +6,7 @@ import { everyPlan, pricingFaqs } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Simple monthly plans for Larkspur's AI receptionist, Sara. Set-up done for you, no long contract.",
+  description: "Simple monthly plans for Larkspur's AI receptionist, Iris. Set-up done for you, no long contract.",
 };
 
 export default function Pricing() {

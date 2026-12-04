@@ -59,7 +59,7 @@ export default function CallDemo() {
                 <span className="truncate text-sm text-mist">Willow Lane Clinic · 21:12 · clinic closed</span>
                 <span className="ml-auto flex items-center gap-2 text-sm font-medium text-flare">
                   <span className="relative flex size-2"><span className="absolute inline-flex size-full rounded-full bg-flare animate-ping-soft" /><span className="relative size-2 rounded-full bg-flare" /></span>
-                  <span className="hidden sm:inline">Sara on the line</span>
+                  <span className="hidden sm:inline">Iris on the line</span>
                 </span>
               </div>
               <div aria-hidden="true" className="flex h-20 items-center justify-center gap-[3px] border-b border-white/5 bg-ink/40 px-5">
@@ -79,7 +79,7 @@ export default function CallDemo() {
                         className={`max-w-[85%] rounded-2xl px-4 py-3 leading-snug ${l.who === "agent"
                           ? "self-start rounded-bl-md bg-signal/15 text-white ring-1 ring-inset ring-signal/25"
                           : "self-end rounded-br-md bg-white/10 text-white/90"}`}>
-                        <span className="mb-0.5 block text-xs font-semibold text-signal-2/80">{l.who === "agent" ? "Sara" : "Caller"}</span>
+                        <span className="mb-0.5 block text-xs font-semibold text-signal-2/80">{l.who === "agent" ? "Iris" : "Caller"}</span>
                         {l.text}
                       </motion.li>
                     );
@@ -110,7 +110,7 @@ export default function CallDemo() {
 
             {/* the steps, lighting up in turn */}
             <div className="rounded-[2rem] bg-ink-2/60 p-5 ring-1 ring-white/10 sm:p-6">
-              <p className="text-sm text-mist">What Sara is doing</p>
+              <p className="text-sm text-mist">What Iris is doing</p>
               <ol className="mt-4 space-y-2.5">
                 {demo.segments.map((s, i) => {
                   const state = i < seg ? "done" : i === seg ? "now" : "next";

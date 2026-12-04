@@ -6,7 +6,7 @@ import { contact } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Book a demo",
-  description: "Tell us about your clinic and we'll set up a demo of Sara answering as your clinic, with your treatments and opening hours.",
+  description: "Tell us about your clinic and we'll set up a demo of Iris answering as your clinic, with your treatments and opening hours.",
 };
 
 export default function Demo() {

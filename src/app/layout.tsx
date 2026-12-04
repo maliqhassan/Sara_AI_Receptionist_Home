@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Larkspur: the AI receptionist for UK clinics", template: "%s | Larkspur" },
   description:
-    "Larkspur's AI receptionist, Sara, answers your clinic's phone when your team can't: she books into your practice system, answers patients' questions and takes messages. Talk to our AI agent now.",
+    "Larkspur's AI receptionist, Iris, answers your clinic's phone when your team can't: she books into your practice system, answers patients' questions and takes messages. Talk to our AI agent now.",
   icons: { icon: "/favicon.svg" },
   openGraph: { type: "website", siteName: site.company, images: ["/images/og.png"] },
 };

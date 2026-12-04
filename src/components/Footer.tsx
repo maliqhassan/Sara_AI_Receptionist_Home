@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 import { TalkButton } from "./TalkButton";
 
 const columns = [
-  { title: "Product", links: [["How it works", "/#how"], ["What Sara does", "/#features"], ["Your portal", "/#portal"], ["Pricing", "/pricing"]] },
+  { title: "Product", links: [["How it works", "/#how"], ["What Iris does", "/#features"], ["Your portal", "/#portal"], ["Pricing", "/pricing"]] },
   { title: "Company", links: [["Book a demo", "/demo"], ["Patient data", "/#data"], ["Questions", "/#faq"], [site.email, `mailto:${site.email}`]] },
   { title: "Legal", links: [["Privacy notice", "/privacy"]] },
 ];
@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="max-w-sm">
           <Logo size={32} />
           <p className="mt-5 leading-relaxed">
-            Sara, the AI receptionist for UK private clinics. She answers when your team can&apos;t, books into your
+            Iris, the AI receptionist for UK private clinics. She answers when your team can&apos;t, books into your
             practice system and keeps patient data in the UK.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">

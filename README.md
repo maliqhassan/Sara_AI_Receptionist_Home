@@ -1,6 +1,6 @@
 # Larkspur: the public website
 
-The marketing website for Larkspur and Sara, its AI receptionist for UK clinics: the home page with a **live call
+The marketing website for Larkspur and Iris, its AI receptionist for UK clinics: the home page with a **live call
 with Larkspur's own AI agent** in the browser, pricing, "Book a demo" with the enquiry form, and the privacy notice.
 
 Built with Next.js (App Router) + TypeScript, Tailwind CSS v4, `motion` for animation and `lucide-react` icons.
@@ -12,10 +12,10 @@ It is one of three projects:
 |---|---|---|
 | **this repo** | public website + enquiry form | anyone |
 | back office | enquiries, customers, routing numbers, clinic setup | you and your team |
-| `ai_receptionist` | Sara herself + the clinic portal (all patient data) + `web_demo.py` (the website call) | clinics |
+| `ai_receptionist` | Iris herself + the clinic portal (all patient data) + `web_demo.py` (the website call) | clinics |
 
 The website holds **no patient data**. It talks to two things: the enquiry form sends each enquiry to the back
-office, and "Talk to Larkspur" opens a voice call with the Sara platform's `web_demo.py`.
+office, and "Talk to Larkspur" opens a voice call with the Iris platform's `web_demo.py`.
 
 ## Run it
 
@@ -38,18 +38,18 @@ Netlify or a UK web server). Settings on the host:
   - `NEXT_PUBLIC_SITE_URL`: the site's address, e.g. `https://www.larkspur.co.uk`
   - `NEXT_PUBLIC_ENQUIRY_URL`: the back office's enquiry address. Until it's set, the form asks visitors to
     email you instead (it never pretends an enquiry was sent).
-  - `NEXT_PUBLIC_DEMO_CALL_URL`: the live call, i.e. the Sara platform's `web_demo.py` at
+  - `NEXT_PUBLIC_DEMO_CALL_URL`: the live call, i.e. the Iris platform's `web_demo.py` at
     `https://<sara address>/api/demo-call`. Until it's set, the call panel says the live line opens soon.
-    On the Sara platform, set `SARA_DEMO_ORIGINS` to this website's address.
+    On the Iris platform, set `SARA_DEMO_ORIGINS` to this website's address.
 
 ## Before launch
 
 - `src/lib/site.ts`: company name, number, address, contact email, ICO registration number
-- `src/lib/content.ts`: the prices are PLACEHOLDERS - set real ones here AND in the Sara platform's
+- `src/lib/content.ts`: the prices are PLACEHOLDERS - set real ones here AND in the Iris platform's
   `clinics/website_demo.py` ("pricing" topic), so the website and the phone agent say the same thing
 - `src/app/privacy/page.tsx`: have the privacy notice checked; confirm the 24-month retention period
 - Claims to confirm are true on launch day:
-  - "Hosted in the UK" and "No outside AI companies": the Sara server must be in the UK, with no outside AI service
+  - "Hosted in the UK" and "No outside AI companies": the Iris server must be in the UK, with no outside AI service
   - "Live in about two weeks", "2 callers at once", "transcripts deleted after 90 days"
   - "We reply within one working day", "a 20-minute call", "no commitment and no card details"
 

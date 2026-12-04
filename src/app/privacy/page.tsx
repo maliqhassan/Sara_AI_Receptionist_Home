@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
 // DRAFT: have this checked before launch. Covers the website and the enquiry form only.
-// The privacy information for patients whose calls Sara answers belongs in each clinic's own notice
+// The privacy information for patients whose calls Iris answers belongs in each clinic's own notice
 // and in the data processing agreement - not here.
 const company = site.legalName;
 const updated = "4 December 2026";
@@ -56,7 +56,7 @@ export default function Privacy() {
         Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
 
       <h2>Patients who call a clinic</h2>
-      <p>When Sara answers a clinic's phone, the clinic is the controller of the call and we process it on the
+      <p>When Iris answers a clinic's phone, the clinic is the controller of the call and we process it on the
         clinic's behalf, under a data processing agreement. The clinic's own privacy notice explains how it uses
         your details.</p>
             </div>

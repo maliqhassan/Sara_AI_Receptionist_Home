@@ -1,6 +1,6 @@
 "use client";
 
-// A real voice call with Larkspur's AI agent, from the browser: the Sara platform's web_demo.py over WebRTC.
+// A real voice call with Larkspur's AI agent, from the browser: the Iris platform's web_demo.py over WebRTC.
 // The microphone is used only after the visitor presses Start, and nothing is kept.
 import { Mic, MicOff, Phone, PhoneOff } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";

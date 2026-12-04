@@ -17,7 +17,7 @@ export const icons: Record<string, LucideIcon> = {
 /* Two moving strips: what callers ring about, then the kinds of clinic, in big outlined type. */
 export function Strips() {
   return (
-    <section aria-label="What Sara handles, and who for" className="relative border-y border-white/5 bg-ink-2 py-10 sm:py-12">
+    <section aria-label="What Iris handles, and who for" className="relative border-y border-white/5 bg-ink-2 py-10 sm:py-12">
       <p className="container-x mb-6 text-sm text-mist">Patients ring about</p>
       <Marquee items={askedAbout} speed={45}
         itemClassName="mr-3 rounded-full bg-white/5 px-5 py-2.5 text-base font-medium text-white/85 ring-1 ring-inset ring-white/10" />
@@ -52,13 +52,13 @@ function DayStrip() {
       </div>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-mist">
         <span className="flex items-center gap-2"><i className="size-2 rounded-full bg-signal" />Desk could answer</span>
-        <span className="flex items-center gap-2"><i className="size-2 rounded-full bg-flare" />Desk closed: Sara answers</span>
+        <span className="flex items-center gap-2"><i className="size-2 rounded-full bg-flare" />Desk closed: Iris answers</span>
       </div>
     </div>
   );
 }
 
-/* Meet Sara: what she is, four cards, and a parallax visual with a floating stat badge. */
+/* Meet Iris: what she is, four cards, and a parallax visual with a floating stat badge. */
 export function Meet() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -103,7 +103,7 @@ export function Meet() {
   );
 }
 
-/* What Sara does: spotlight cards, each with a real line Sara says. */
+/* What Iris does: spotlight cards, each with a real line Iris says. */
 export function Features() {
   return (
     <section id="features" aria-labelledby="features-h" className="relative bg-white py-24 sm:py-32">
@@ -120,7 +120,7 @@ export function Features() {
                   <h3 className="mt-6 text-xl font-semibold">{f.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted">{f.text}</p>
                   <p className="mt-6 rounded-2xl rounded-bl-md bg-white p-4 text-[0.95rem] leading-snug text-ink ring-1 ring-line">
-                    <span className="mb-1 block text-xs font-semibold text-signal-deep">Sara</span>“{f.line}”
+                    <span className="mb-1 block text-xs font-semibold text-signal-deep">Iris</span>“{f.line}”
                   </p>
                 </SpotlightCard>
               </StaggerItem>

@@ -136,7 +136,7 @@ export function Why() {
   );
 }
 
-/* Calls Sara handles: a bento grid; each tile opens the example call in a lightbox. */
+/* Calls Iris handles: a bento grid; each tile opens the example call in a lightbox. */
 const tileStyle = [
   "bg-ink text-white",
   "bg-signal-deep text-white",
@@ -225,7 +225,7 @@ export function Cases() {
                 {item.lines.map(([who, text], i) => (
                   <motion.li key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.12, duration: 0.4, ease: EASE }}
                     className={`max-w-[88%] rounded-2xl px-4 py-3 leading-snug ${who === "agent" ? "self-start rounded-bl-md bg-signal/15 ring-1 ring-inset ring-signal/25" : "self-end rounded-br-md bg-white/10"}`}>
-                    <span className="mb-0.5 block text-xs font-semibold text-signal-2/80">{who === "agent" ? "Sara" : "Caller"}</span>{text}
+                    <span className="mb-0.5 block text-xs font-semibold text-signal-2/80">{who === "agent" ? "Iris" : "Caller"}</span>{text}
                   </motion.li>
                 ))}
               </ol>

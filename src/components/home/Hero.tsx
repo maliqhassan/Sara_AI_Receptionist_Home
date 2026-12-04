@@ -157,7 +157,7 @@ function HeroCallCard() {
                       ? "self-start rounded-bl-md bg-signal/15 text-white ring-1 ring-inset ring-signal/25"
                       : "self-end rounded-br-md bg-white/10 text-white/90"}`}>
                     <span className="mb-0.5 block text-[0.7rem] font-semibold uppercase tracking-wider text-signal-2/80">
-                      {l.who === "agent" ? "Sara" : "Caller"}
+                      {l.who === "agent" ? "Iris" : "Caller"}
                     </span>
                     {text}
                     {last && l.who === "agent" && typed !== Infinity && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-signal-2" />}

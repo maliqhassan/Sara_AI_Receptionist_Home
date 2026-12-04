@@ -12,7 +12,8 @@ import LiveCall from "./LiveCall.astro";
 </dialog>
 <script>
   const dialog = document.querySelector<HTMLDialogElement>("[data-call-dialog]");
-  document.querySelector("[data-launch]")?.addEventListener("click", () => dialog?.showModal());
+  document.querySelectorAll("[data-launch], [data-launch-open]").forEach((b) =>
+    b.addEventListener("click", () => dialog?.showModal()));
   dialog?.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
   dialog?.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });   // click outside closes
   dialog?.addEventListener("close", () => dialog.querySelector("[data-live-call]")?.dispatchEvent(new Event("hangup")));

@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import LiveCall from "../components/LiveCall.astro";
 import DayLine from "../components/DayLine.astro";
-import EnquiryForm from "../components/EnquiryForm.astro";
 import { plans } from "../pricing";
 
 // How it works: the clinic's view, in order. Drawn as the call-flow strip.
@@ -19,6 +18,35 @@ const flow = [
   { title: "Your portal updates",
     text: "Every call, booking and message appears in your clinic's own portal the moment the call ends.",
     icon: "M4 12.5l5 5L20 6.5" },
+];
+
+const stats = [
+  ["24/7", "answers day and night"],
+  ["2 calls", "at once, per clinic"],
+  ["About 2 weeks", "from demo to live"],
+  ["0", "outside AI companies"],
+];
+
+const clinicTypes = ["Dermatology", "Aesthetics", "Physiotherapy", "Private GP", "Dental", "Cosmetic surgery",
+  "Chiropractic", "Podiatry", "Fertility", "Hair loss", "Mental health", "Sports medicine"];
+
+const services = [
+  ["Booking appointments", "Finds a free time in your diary and books it, after reading every detail back."],
+  ["Moving and cancelling", "Finds the patient by phone number and date of birth, then changes the booking."],
+  ["Answering questions", "Parking, prices, opening hours, insurance, in your clinic's own words."],
+  ["Taking messages", "Name, number and reason, checked with the caller and in your portal in seconds."],
+  ["Putting calls through", "Passes callers to your team during opening hours when they ask for a person."],
+  ["Nights and weekends", "Answers out of hours, so the morning starts with bookings, not voicemails."],
+];
+
+// One call, start to finish (illustration: a fictional patient and clinic)
+const transcript: ["sara" | "caller", string][] = [
+  ["sara", "Thank you for calling Willow Lane Clinic. I'm Sara, the clinic's virtual assistant. How can I help?"],
+  ["caller", "Hi, could I book an acne consultation, Thursday morning if possible?"],
+  ["sara", "On Thursday I have 9 AM, 10 AM or 11:30 free. Which suits you best?"],
+  ["caller", "Ten, please."],
+  ["sara", "Lovely. So that's an acne consultation on Thursday at 10 AM for Hannah Lee. Shall I book it?"],
+  ["caller", "Yes please."],
 ];
 
 const jobs = [
@@ -73,6 +101,22 @@ const faqs = [
     </div>
   </section>
 
+  <section class="stats" aria-label="Sara in numbers">
+    <div class="wrap">
+      <dl>
+        {stats.map(([n, l]) => <div><dt>{n}</dt><dd>{l}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="types" aria-label="Clinics Sara is built for">
+    <p class="wrap types-label">Built for UK private clinics, including</p>
+    <div class="marquee">
+      <ul>{clinicTypes.map((t) => <li>{t}</li>)}</ul>
+      <ul aria-hidden="true">{clinicTypes.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
   <section class="flowband" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <h2 id="how-h">How it works</h2>
@@ -93,18 +137,49 @@ const faqs = [
     </div>
   </section>
 
-  <section class="block" id="sara" aria-labelledby="sara-h">
+  <section class="block" id="example" aria-labelledby="example-h">
     <div class="wrap">
-      <h2 id="sara-h">What Sara does on a call</h2>
-      <p class="section-intro">The same things your front desk does, in your clinic's words, with every detail checked back.</p>
-      <div class="jobs">
-        {jobs.map((j) => (
-          <div class="job">
-            <h3>{j.title}</h3>
-            <p>{j.text}</p>
-            <p class="line"><b>Sara</b>{j.line}</p>
-          </div>
+      <h2 id="example-h">One call, start to finish</h2>
+      <p class="section-intro">A patient rings at 9:12 at night. Sara books them in, and your team sees it all in the morning.</p>
+      <div class="story">
+        <figure class="mock call-mock">
+          <div class="mock-head"><span class="lc-dot" aria-hidden="true"></span><b>Sara answered</b><span>21:12 · clinic closed</span></div>
+          <ol>
+            {transcript.map(([who, line]) => (
+              <li class={who}><span class="who">{who === "sara" ? "Sara" : "Caller"}</span><span>{line}</span></li>
+            ))}
+          </ol>
+        </figure>
+        <div class="story-side">
+          <figure class="mock event">
+            <span class="event-icon booked" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg></span>
+            <div><b>Booked into your diary</b><span>Acne consultation · Thu 3 Dec, 10:00 · Hannah Lee</span><small>Saved in your practice system</small></div>
+          </figure>
+          <figure class="mock event">
+            <span class="event-icon msg" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z" /></svg></span>
+            <div><b>Message for the team</b><span>Tom, 07700 900123 · would like a call back about his results</span><small>Waiting in your portal</small></div>
+          </figure>
+          <figure class="mock event">
+            <span class="event-icon learn" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M3 12h3M18 12h3" /></svg></span>
+            <div><b>Something to teach Sara</b><span>2 callers asked about evening appointments this week</span><small>Add the answer once, in one click</small></div>
+          </figure>
+          <p class="small">An illustration with a fictional clinic and patients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <h2 id="services-h">What Sara does for your clinic</h2>
+      <p class="section-intro">The same things your front desk does, with every detail checked back with the caller.</p>
+      <ol class="services">
+        {services.map(([t, d], i) => (
+          <li><span class="num">{String(i + 1).padStart(2, "0")}</span><h3>{t}</h3><p>{d}</p></li>
         ))}
+      </ol>
+      <div class="quotes">
+        {jobs.map((j) => <p class="line"><b>Sara</b>{j.line}</p>)}
       </div>
     </div>
   </section>
@@ -186,19 +261,19 @@ const faqs = [
     </div>
   </section>
 
-  <section class="enquire" id="demo" aria-labelledby="demo-h">
+  <section class="closing" id="demo" aria-labelledby="close-h">
     <div class="wrap">
-      <div class="enquire-aside">
-        <h2 id="demo-h">Hear Sara answer as your clinic</h2>
-        <p class="section-intro">Tell us about your clinic and we'll set up a demo with your name, treatments and
-          opening hours. Then you ring it.</p>
-        <ul>
-          <li>We reply within one working day</li>
-          <li>The demo takes about 20 minutes</li>
-          <li>No commitment and no card details</li>
-        </ul>
+      <div class="card">
+        <div>
+          <h2 id="close-h">Hear Sara answer as your clinic</h2>
+          <p>We'll set up a demo with your clinic's name, treatments and opening hours, then you ring it. No
+            commitment and no card details.</p>
+        </div>
+        <div class="actions">
+          <a class="btn light" href="/demo">Book a demo</a>
+          <button type="button" class="btn ghost" data-launch-open>Talk to Larkspur now</button>
+        </div>
       </div>
-      <EnquiryForm />
     </div>
   </section>
 </Base>

@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import CallCard from "../components/CallCard.astro";
+import LiveCall from "../components/LiveCall.astro";
 import DayLine from "../components/DayLine.astro";
 import EnquiryForm from "../components/EnquiryForm.astro";
 
@@ -53,7 +53,7 @@ const faqs = [
   ["How much does it cost?", "It depends on the size of your clinic and how many calls you get. We'll give you a clear monthly price after the demo, before you commit to anything."],
 ];
 ---
-<Base title="Sara: AI receptionist for UK clinics"
+<Base title="Larkspur: Sara, the AI receptionist for UK clinics"
       description="Sara answers your clinic's phone when your team can't: she books appointments into your diary, answers patients' questions and takes messages, day and night.">
 
   <section class="hero">
@@ -68,7 +68,7 @@ const faqs = [
         </div>
         <p class="hero-note"><i aria-hidden="true"></i>Built for UK clinics, with patient data kept in the UK.</p>
       </div>
-      <CallCard />
+      <LiveCall id="hero-call" />
     </div>
   </section>
 

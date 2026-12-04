@@ -3,6 +3,8 @@ import "@fontsource-variable/newsreader";
 import "@fontsource-variable/public-sans";
 import "../styles/global.css";
 import { nav, site } from "../site";
+import Logo from "../components/Logo.astro";
+import CallLauncher from "../components/CallLauncher.astro";
 
 interface Props {
   title: string;
@@ -33,7 +35,7 @@ const year = new Date().getFullYear();
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${site.product}, home`}><b>{site.product}</b><span>{site.tagline}</span></a>
+        <a class="brand" href="/" aria-label={`${site.company}, home`}><Logo /></a>
         <nav aria-label="Main">
           {nav.map((n) => <a href={n.href}>{n.label}</a>)}
         </nav>
@@ -43,10 +45,13 @@ const year = new Date().getFullYear();
     <main id="main">
       <slot />
     </main>
+    <CallLauncher />
     <footer class="site-foot">
       <div class="wrap">
         <div>
-          <div>© {year} {site.company}{site.companyNumber && `. Registered in England and Wales, company number ${site.companyNumber}`}{site.address && `. ${site.address}`}</div>
+          <Logo size={24} />
+          <div class="foot-line">{site.product} by {site.company}: {site.tagline}.</div>
+          <div>© {year} {site.legalName}{site.companyNumber && `. Registered in England and Wales, company number ${site.companyNumber}`}{site.address && `. ${site.address}`}</div>
           {site.icoNumber && <div>ICO registration {site.icoNumber}</div>}
         </div>
         <nav aria-label="Footer">

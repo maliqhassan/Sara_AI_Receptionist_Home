@@ -1,7 +1,7 @@
-# Sara: the public website
+# Larkspur: the public website
 
-The marketing website for Sara, the AI receptionist for UK clinics: home page, "Book a demo" page with the
-enquiry form, and the privacy notice for that form.
+The marketing website for Larkspur and Sara, its AI receptionist for UK clinics: home page with a **live call
+with Sara** in the browser, "Book a demo" page with the enquiry form, and the privacy notice for that form.
 
 It is one of three projects:
 
@@ -35,6 +35,9 @@ Netlify or a UK web server). Settings on the host:
   - `SITE_URL`: the site's address, e.g. `https://www.yourdomain.co.uk`
   - `PUBLIC_ENQUIRY_URL`: the back office's enquiry address. Until it's set, the form asks visitors to
     email you instead (it never pretends an enquiry was sent).
+  - `PUBLIC_DEMO_CALL_URL`: the live demo call, i.e. the Sara platform's `web_demo.py` at
+    `https://<sara address>/api/demo-call`. Until it's set, the call panel says the live line opens soon.
+    On the Sara platform, set `SARA_DEMO_ORIGINS` to this website's address.
 
 ## Before launch
 
@@ -77,7 +80,9 @@ see: if it's filled in, it was a bot, and nothing is sent.
 src/site.ts                    company details + navigation (edit these first)
 src/styles/global.css          the whole design: colours, type, layout
 src/layouts/Base.astro         page frame: header, footer, social sharing tags
-src/components/CallCard.astro  the example call in the hero
+src/components/Logo.astro      the Larkspur logo (voice mark + name); same mark as public/favicon.svg
+src/components/LiveCall.astro  the live call with Sara (hero + pop-up): microphone, WebRTC, voice bars
+src/components/CallLauncher.astro  "Talk to Sara" button on every page, opens the call in a pop-up
 src/components/DayLine.astro   the 24-hour strip of calls
 src/components/EnquiryForm.astro   the demo form (fields = the contract above)
 src/pages/                     index (home), demo, privacy, 404, robots.txt
@@ -89,5 +94,7 @@ public/images/                 dashboard screenshot (fictional clinic, Ofcom dra
 - Same family as the clinic dashboard: navy ink on cool paper, one teal for Sara and for actions.
 - Fonts (Newsreader, Public Sans) are bundled with the site, not loaded from a font company, so visitors'
   browsers never contact a third party. No cookies, no trackers.
-- The only motion is the example call playing once, and none at all for visitors who turn off animations.
+- The only motion is Sara's voice bars: a gentle idle movement, and her real voice level during a call.
+  None at all for visitors who turn off animations.
+- The live call uses the visitor's microphone only after they press Start, and nothing is kept.
 - No made-up testimonials, logos or statistics. The day line is labelled as an illustration.

@@ -1,0 +1,19 @@
+---
+// "Talk to Sara" button, bottom right of every page: opens the live call in a small window.
+import LiveCall from "./LiveCall.astro";
+---
+<button type="button" class="launcher" data-launch aria-haspopup="dialog">
+  <span class="launcher-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  Talk to Sara
+</button>
+<dialog class="call-dialog" data-call-dialog aria-label="Live call with Sara">
+  <button type="button" class="dialog-close" data-close aria-label="Close">×</button>
+  <LiveCall id="popup-call" compact />
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-call-dialog]");
+  document.querySelector("[data-launch]")?.addEventListener("click", () => dialog?.showModal());
+  dialog?.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });   // click outside closes
+  dialog?.addEventListener("close", () => dialog.querySelector("[data-live-call]")?.dispatchEvent(new Event("hangup")));
+</script>

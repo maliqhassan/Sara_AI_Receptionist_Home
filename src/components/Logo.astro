@@ -1,0 +1,15 @@
+---
+// The Larkspur logo: the voice mark (three bars, like a voice on the line) and the name.
+import { site } from "../site";
+interface Props { size?: number; light?: boolean }
+const { size = 30, light = false } = Astro.props;
+---
+<span class:list={["logo", { light }]}>
+  <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill={light ? "#f5f7f6" : "#16233a"} />
+    <rect x="7" y="10" width="3.2" height="12" rx="1.6" fill="#5fb3a9" />
+    <rect x="14.4" y="6" width="3.2" height="20" rx="1.6" fill={light ? "#16233a" : "#fff"} />
+    <rect x="21.8" y="11.5" width="3.2" height="9" rx="1.6" fill="#5fb3a9" />
+  </svg>
+  <b>{site.company}</b>
+</span>

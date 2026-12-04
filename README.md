@@ -80,6 +80,9 @@ see: if it's filled in, it was a bot, and nothing is sent.
 src/site.ts                    company details + navigation (edit these first)
 src/styles/global.css          the whole design: colours, type, layout
 src/layouts/Base.astro         page frame: header, footer, social sharing tags
+src/pricing.ts                 the plans (PLACEHOLDER prices: set real ones here and in the Sara platform's
+                               clinics/website_demo.py so the phone agent says the same)
+src/pages/pricing.astro        the pricing page
 src/components/Logo.astro      the Larkspur logo (voice mark + name); same mark as public/favicon.svg
 src/components/LiveCall.astro  the live call with Sara (hero + pop-up): microphone, WebRTC, voice bars
 src/components/CallLauncher.astro  "Talk to Sara" button on every page, opens the call in a pop-up
@@ -91,8 +94,8 @@ public/images/                 dashboard screenshot (fictional clinic, Ofcom dra
 
 ## Design notes
 
-- Same family as the clinic dashboard: navy ink on cool paper, one teal for Sara and for actions.
-- Fonts (Newsreader, Public Sans) are bundled with the site, not loaded from a font company, so visitors'
+- Larkspur colours from the flower: deep indigo ink, one blue-violet for actions, a green stem for "live".
+- Fonts (Instrument Serif, Hanken Grotesk) are bundled with the site, not loaded from a font company, so visitors'
   browsers never contact a third party. No cookies, no trackers.
 - The only motion is Sara's voice bars: a gentle idle movement, and her real voice level during a call.
   None at all for visitors who turn off animations.

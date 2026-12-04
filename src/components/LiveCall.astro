@@ -4,14 +4,14 @@
 import { site } from "../site";
 interface Props { id: string; compact?: boolean }
 const { id, compact = false } = Astro.props;
-const tries = ["Book a facial for Tuesday at 10", "Is there parking nearby?", "How much is a skin check?",
-               "Can someone call me back?"];
+const tries = ["What do you provide?", "How do my calls reach you?", "Do I get my own portal?",
+               "How much does it cost?", "Can someone call me for a demo?"];
 ---
 <section class:list={["live-call", { compact }]} data-live-call data-url={site.demoCallUrl ?? ""} data-state="idle"
          aria-labelledby={`${id}-title`}>
   <header class="lc-head">
     <span class="lc-dot" aria-hidden="true"></span>
-    <span id={`${id}-title`}>Sara · live demo line</span>
+    <span id={`${id}-title`}>Larkspur's AI agent · live</span>
     <span class="lc-timer" data-timer aria-hidden="true"></span>
   </header>
 
@@ -20,7 +20,7 @@ const tries = ["Book a facial for Tuesday at 10", "Is there parking nearby?", "H
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
     <p class="lc-status" data-status role="status" aria-live="polite">
-      Talk to Sara the way a patient would. She answers as a pretend clinic.
+      Ask us anything, out loud. Our AI agent answers straight away.
     </p>
     <div class="lc-buttons">
       <button type="button" class="lc-call" data-call>
@@ -37,7 +37,7 @@ const tries = ["Book a facial for Tuesday at 10", "Is there parking nearby?", "H
       <ul>{tries.map((t) => <li>“{t}”</li>)}</ul>
     </div>
   )}
-  <p class="lc-note">Uses your microphone. The call isn't kept. Please use made-up details.</p>
+  <p class="lc-note">Uses your microphone. The call isn't kept.</p>
   <audio data-audio autoplay></audio>
 </section>
 
@@ -57,7 +57,7 @@ const tries = ["Book a facial for Tuesday at 10", "Is there parking nearby?", "H
       this.q("[data-call]")!.addEventListener("click", () => (this.pc ? this.stop("You ended the call.") : this.start()));
       this.q("[data-mute]")!.addEventListener("click", () => this.toggleMute());
       root.addEventListener("hangup", () => this.pc && this.stop("Call ended."));   // e.g. the pop-up was closed
-      if (!this.url) this.set("unavailable", "The live line opens soon. Book a demo and we'll set Sara up as your clinic.");
+      if (!this.url) this.set("unavailable", "Our live line opens soon. In the meantime, book a demo and we'll call you.");
       else if (!("RTCPeerConnection" in window) || !navigator.mediaDevices?.getUserMedia)
         this.set("unavailable", "This browser can't make calls. Try Chrome, Edge, Safari or Firefox.");
     }
@@ -82,16 +82,16 @@ const tries = ["Book a facial for Tuesday at 10", "Is there parking nearby?", "H
           audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       } catch {
         running = null;
-        return this.set("error", "Sara needs your microphone. Allow it in your browser, then press Start again.");
+        return this.set("error", "We need your microphone to talk. Allow it in your browser, then press Start again.");
       }
-      this.set("connecting", "Connecting to Sara…");
+      this.set("connecting", "Connecting…");
       const pc = (this.pc = new RTCPeerConnection());
       pc.addTransceiver(this.mic.getAudioTracks()[0], { direction: "sendrecv" });
       pc.ontrack = (e) => this.hear(e.streams[0] || new MediaStream([e.track]));
       pc.onconnectionstatechange = () => {
         if (pc.connectionState === "connected" && this.root.dataset.state !== "live") this.live();
         if (pc.connectionState === "failed" || pc.connectionState === "closed")
-          this.stop(this.root.dataset.state === "live" ? "The call has ended." : "Couldn't connect to Sara. Please try again.");
+          this.stop(this.root.dataset.state === "live" ? "The call has ended." : "Couldn't connect. Please try again.");
       };
       try {
         await pc.setLocalDescription(await pc.createOffer());
@@ -104,22 +104,22 @@ const tries = ["Book a facial for Tuesday at 10", "Is there parking nearby?", "H
           body: JSON.stringify({ sdp: pc.localDescription!.sdp, type: "offer" }) });
         if (!res.ok) {
           const detail = (await res.json().catch(() => ({})))?.detail;
-          throw new Error(typeof detail === "string" ? detail : "Sara's line isn't answering right now. Please try again shortly.");
+          throw new Error(typeof detail === "string" ? detail : "Our line isn't answering right now. Please try again shortly.");
         }
         await pc.setRemoteDescription(await res.json());
       } catch (e) {
-        const msg = e instanceof TypeError ? "Couldn't reach Sara. Check your connection and try again." : (e as Error).message;
+        const msg = e instanceof TypeError ? "Couldn't reach us. Check your connection and try again." : (e as Error).message;
         this.stop(msg, "error");
       }
     }
 
     live() {
       this.started = Date.now();
-      this.set("live", "Connected. Sara will greet you, then just talk.");
+      this.set("live", "Connected. She'll say hello, then just talk.");
       this.timer = window.setInterval(() => {
         const s = Math.floor((Date.now() - this.started) / 1000);
         this.q("[data-timer]")!.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-        if (s >= MAX_SECONDS) this.stop("That's the end of the demo call. Thanks for talking to Sara!");
+        if (s >= MAX_SECONDS) this.stop("That's the end of this call. Thanks for talking to us!");
       }, 500);
     }
 

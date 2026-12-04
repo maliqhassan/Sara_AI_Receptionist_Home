@@ -1,6 +1,6 @@
 ---
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/public-sans";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource-variable/hanken-grotesk";
 import "../styles/global.css";
 import { nav, site } from "../site";
 import Logo from "../components/Logo.astro";
@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL("/images/og.png", Astro.site)} />
-    <meta name="theme-color" content="#f5f7f6" />
+    <meta name="theme-color" content="#f7f7fb" />
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>
@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
       <div class="wrap">
         <a class="brand" href="/" aria-label={`${site.company}, home`}><Logo /></a>
         <nav aria-label="Main">
-          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname.replace(/\/$/, "") === n.href ? "page" : undefined}>{n.label}</a>)}
         </nav>
         <a class="btn primary" href="/demo">Book a demo</a>
       </div>
@@ -55,6 +55,7 @@ const year = new Date().getFullYear();
           {site.icoNumber && <div>ICO registration {site.icoNumber}</div>}
         </div>
         <nav aria-label="Footer">
+          <a href="/pricing">Pricing</a>
           <a href="/demo">Book a demo</a>
           <a href="/privacy">Privacy notice</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>

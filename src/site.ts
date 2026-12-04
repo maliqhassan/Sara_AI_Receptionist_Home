@@ -18,7 +18,8 @@ export const site = {
 
 export const nav = [
   { href: "/#how", label: "How it works" },
-  { href: "/#team", label: "Your team's view" },
+  { href: "/#portal", label: "Your portal" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/#data", label: "Patient data" },
   { href: "/#faq", label: "Questions" },
 ];

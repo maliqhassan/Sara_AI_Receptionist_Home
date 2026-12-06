@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 import { liveCall } from "@/lib/content";
 
 type State = "idle" | "connecting" | "live" | "ended" | "error" | "unavailable";
-const MAX_SECONDS = 5 * 60;
+const MAX_SECONDS = 8 * 60;                 // the same as SARA_DEMO_MAX_MINUTES on the platform
 const SHAPE = [0.4, 0.62, 0.82, 0.95, 1, 0.95, 0.82, 0.62, 0.4];
 
 // Only one call can run on the page at a time.

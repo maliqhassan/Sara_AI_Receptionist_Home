@@ -241,8 +241,8 @@ export const faqs = [
 // The live call with Larkspur's own AI agent
 export const liveCall = {
   title: "Larkspur's AI agent · live",
-  idle: "Ask us anything, out loud. Our AI agent answers straight away.",
-  tries: ["What do you provide?", "How do my calls reach you?", "Do I get my own portal?", "How much does it cost?", "Can someone call me for a demo?"],
+  idle: "Ask us anything out loud, or ask our agent to be your clinic's receptionist and call as one of your patients.",
+  tries: ["What do you provide?", "Be my clinic's receptionist", "How do my calls reach you?", "How much does it cost?", "Can someone call me for a demo?"],
   note: "Uses your microphone. The call isn't kept.",
 };
 

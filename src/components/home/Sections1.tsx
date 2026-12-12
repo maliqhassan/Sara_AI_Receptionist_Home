@@ -21,7 +21,7 @@ export function Strips() {
       <p className="container-x mb-6 text-sm text-mist">Patients ring about</p>
       <Marquee items={askedAbout} speed={45}
         itemClassName="mr-3 rounded-full bg-white/5 px-5 py-2.5 text-base font-medium text-white/85 ring-1 ring-inset ring-white/10" />
-      <Marquee items={clinicTypes} reverse speed={60} outlined className="mt-8 [--stroke:rgba(143,136,255,0.55)]"
+      <Marquee items={clinicTypes} reverse speed={60} outlined className="mt-8 [--stroke:rgba(142,162,255,0.5)]"
         itemClassName="mr-12 font-display text-5xl font-bold tracking-tight sm:text-7xl" />
     </section>
   );

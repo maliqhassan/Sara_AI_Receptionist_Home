@@ -1,4 +1,6 @@
-// The Larkspur logo: the voice mark (three bars, like a voice on the line) and the name. Same mark as /favicon.svg.
+// The Larkspur logo: the voice mark (three bars, like a voice on the line) and the name.
+// The mark is exactly /favicon.svg, everywhere: indigo tile, white centre bar, green side bars.
+// On dark backgrounds a faint outline keeps the indigo tile visible.
 import { site } from "@/lib/site";
 
 export default function Logo({ size = 30, tone = "dark" }: { size?: number; tone?: "dark" | "light" }) {
@@ -6,9 +8,10 @@ export default function Logo({ size = 30, tone = "dark" }: { size?: number; tone
   return (
     <span className="inline-flex items-center gap-2.5">
       <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill={onDark ? "#ffffff" : "#17163a"} />
+        <rect width="32" height="32" rx="8" fill="#17163a" />
+        {onDark && <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#ffffff" strokeOpacity="0.18" />}
         <rect x="7" y="10" width="3.2" height="12" rx="1.6" fill="#3ed598" />
-        <rect x="14.4" y="6" width="3.2" height="20" rx="1.6" fill={onDark ? "#17163a" : "#ffffff"} />
+        <rect x="14.4" y="6" width="3.2" height="20" rx="1.6" fill="#ffffff" />
         <rect x="21.8" y="11.5" width="3.2" height="9" rx="1.6" fill="#3ed598" />
       </svg>
       <span className={`font-display text-xl font-bold tracking-tight ${onDark ? "text-white" : "text-ink"}`}>{site.company}</span>

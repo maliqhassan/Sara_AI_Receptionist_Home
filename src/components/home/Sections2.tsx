@@ -69,7 +69,7 @@ export function Portal() {
           <Stagger as="ul" className="mt-10 space-y-3">
             {portal.points.map((p) => (
               <StaggerItem as="li" key={p.title} className="flex gap-4 rounded-2xl border border-line bg-paper/60 p-4">
-                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-flare/20 text-[#1f9e6a]"><Check className="size-4" aria-hidden="true" /></span>
+                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-flare/20 text-flare-deep"><Check className="size-4" aria-hidden="true" /></span>
                 <div><h3 className="font-semibold">{p.title}</h3><p className="mt-0.5 text-muted">{p.text}</p></div>
               </StaggerItem>
             ))}
@@ -271,7 +271,7 @@ export function Plans({ full = false }: { full?: boolean }) {
             <ul className={`relative mt-6 space-y-3 border-t pt-6 ${p.featured ? "border-white/10" : "border-line"}`}>
               {(full ? p.features : p.features.slice(0, 3)).map((f) => (
                 <li key={f} className="flex gap-3">
-                  <Check className={`mt-0.5 size-5 shrink-0 ${p.featured ? "text-flare" : "text-[#1f9e6a]"}`} aria-hidden="true" />
+                  <Check className={`mt-0.5 size-5 shrink-0 ${p.featured ? "text-flare" : "text-flare-deep"}`} aria-hidden="true" />
                   <span className={p.featured ? "text-white/85" : "text-ink/80"}>{f}</span>
                 </li>
               ))}

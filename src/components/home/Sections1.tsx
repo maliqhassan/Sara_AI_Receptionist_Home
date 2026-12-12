@@ -21,7 +21,7 @@ export function Strips() {
       <p className="container-x mb-6 text-sm text-mist">Patients ring about</p>
       <Marquee items={askedAbout} speed={45}
         itemClassName="mr-3 rounded-full bg-white/5 px-5 py-2.5 text-base font-medium text-white/85 ring-1 ring-inset ring-white/10" />
-      <Marquee items={clinicTypes} reverse speed={60} outlined className="mt-8 [--stroke:rgba(142,162,255,0.5)]"
+      <Marquee items={clinicTypes} reverse speed={60} outlined className="mt-8 [--stroke:rgba(255,106,26,0.5)]"
         itemClassName="mr-12 font-display text-5xl font-bold tracking-tight sm:text-7xl" />
     </section>
   );
@@ -75,7 +75,7 @@ export function Meet() {
               const Icon = icons[c.icon];
               return (
                 <StaggerItem key={c.title}
-                  className="rounded-3xl border border-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-signal-deep/40 hover:shadow-[0_20px_40px_-20px_rgba(79,70,200,0.35)]">
+                  className="rounded-3xl border border-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-signal-deep/40 hover:shadow-[0_20px_40px_-20px_rgba(194,65,12,0.35)]">
                   <span className="grid size-10 place-items-center rounded-xl bg-signal-deep/10 text-signal-deep"><Icon className="size-5" aria-hidden="true" /></span>
                   <h3 className="mt-4 text-lg font-semibold">{c.title}</h3>
                   <p className="mt-1.5 leading-relaxed text-muted">{c.text}</p>
@@ -85,7 +85,7 @@ export function Meet() {
           </Stagger>
         </div>
         <div ref={ref} className="relative mb-12">
-          <motion.div style={{ y }} className="relative overflow-hidden rounded-[2.5rem] bg-blueprint p-6 shadow-[0_40px_80px_-40px_rgba(15,14,41,0.6)] sm:p-9">
+          <motion.div style={{ y }} className="relative overflow-hidden rounded-[2.5rem] bg-blueprint p-6 shadow-[0_40px_80px_-40px_rgba(28,28,34,0.6)] sm:p-9">
             <div aria-hidden="true" className="absolute -right-20 -top-20 size-72 rounded-full bg-signal/25 blur-[90px]" />
             <p className="relative font-display text-2xl font-bold leading-tight text-white sm:text-3xl">Patients ring when it suits them, not when you&apos;re open.</p>
             <p className="relative mt-3 text-mist">Before work, at lunch and in the evening. Many won&apos;t leave a voicemail.</p>
@@ -93,7 +93,7 @@ export function Meet() {
             <p className="relative mt-6 text-xs text-mist/80">An illustration of a typical pattern, not a real clinic&apos;s calls.</p>
           </motion.div>
           <motion.div style={{ y: badgeY }}
-            className="absolute -bottom-16 right-4 rounded-3xl bg-white p-5 shadow-[0_30px_60px_-25px_rgba(15,14,41,0.45)] ring-1 ring-line sm:right-8">
+            className="absolute -bottom-16 right-4 rounded-3xl bg-white p-5 shadow-[0_30px_60px_-25px_rgba(28,28,34,0.45)] ring-1 ring-line sm:right-8">
             <p className="font-display text-4xl font-bold text-ink"><Counter value={47} prefix="0:" /></p>
             <p className="mt-1 max-w-[12rem] text-sm text-muted">{meet.badge.label}</p>
           </motion.div>
@@ -115,7 +115,7 @@ export function Features() {
             return (
               <StaggerItem key={f.title} className="h-full">
                 <SpotlightCard tone="light"
-                  className="flex h-full flex-col rounded-3xl border border-line bg-paper/60 p-6 transition-[border-color,box-shadow] duration-300 hover:border-signal-deep/40 hover:shadow-[0_24px_50px_-24px_rgba(79,70,200,0.4)] sm:p-7">
+                  className="flex h-full flex-col rounded-3xl border border-line bg-paper/60 p-6 transition-[border-color,box-shadow] duration-300 hover:border-signal-deep/40 hover:shadow-[0_24px_50px_-24px_rgba(194,65,12,0.4)] sm:p-7">
                   <span className="grid size-12 place-items-center rounded-2xl bg-ink text-signal"><Icon className="size-6" aria-hidden="true" /></span>
                   <h3 className="mt-6 text-xl font-semibold">{f.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted">{f.text}</p>

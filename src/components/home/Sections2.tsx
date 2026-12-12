@@ -33,12 +33,12 @@ export function HowItWorks() {
               return (
                 <li key={s.title} className="relative flex gap-3 sm:gap-6">
                   <span className={`relative z-10 grid size-10 shrink-0 sm:size-14 place-items-center rounded-2xl font-display text-lg font-bold transition-all duration-500
-                    ${on ? "bg-ink text-signal shadow-[0_10px_30px_-8px_rgba(79,70,200,0.6)]" : "bg-white text-muted ring-1 ring-line"}`}>
+                    ${on ? "bg-ink text-signal shadow-[0_10px_30px_-8px_rgba(194,65,12,0.6)]" : "bg-white text-muted ring-1 ring-line"}`}>
                     {i + 1}
                   </span>
                   <div className={`relative flex-1 overflow-hidden rounded-3xl border bg-white p-6 transition-all duration-500 sm:p-7
-                    ${on ? "border-signal-deep/30 shadow-[0_24px_50px_-28px_rgba(79,70,200,0.45)]" : "border-line"}`}>
-                    <span aria-hidden="true" className={`absolute -right-2 -top-6 font-display text-[6.5rem] font-bold leading-none text-outline ${on ? "[--stroke:rgba(79,70,200,0.35)]" : "[--stroke:#e3e2ef]"}`}>
+                    ${on ? "border-signal-deep/30 shadow-[0_24px_50px_-28px_rgba(194,65,12,0.45)]" : "border-line"}`}>
+                    <span aria-hidden="true" className={`absolute -right-2 -top-6 font-display text-[6.5rem] font-bold leading-none text-outline ${on ? "[--stroke:rgba(194,65,12,0.35)]" : "[--stroke:#e5e5e8]"}`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <p className="relative text-sm font-semibold text-signal-deep">Step {i + 1}</p>
@@ -77,7 +77,7 @@ export function Portal() {
         </div>
         <div ref={ref} className="relative">
           <motion.figure style={{ y }} className="m-0">
-            <div className="overflow-hidden rounded-[2rem] bg-white shadow-[0_50px_100px_-40px_rgba(15,14,41,0.45)] ring-1 ring-line">
+            <div className="overflow-hidden rounded-[2rem] bg-white shadow-[0_50px_100px_-40px_rgba(28,28,34,0.45)] ring-1 ring-line">
               <div aria-hidden="true" className="flex gap-1.5 border-b border-line bg-paper px-4 py-3"><i className="size-2.5 rounded-full bg-line" /><i className="size-2.5 rounded-full bg-line" /><i className="size-2.5 rounded-full bg-line" /></div>
               <picture>
                 <source media="(max-width: 700px)" srcSet="/images/dashboard-today-small.webp" />
@@ -142,7 +142,7 @@ const tileStyle = [
   "bg-signal-deep text-white",
   "bg-white text-ink ring-1 ring-line",
   "bg-white text-ink ring-1 ring-line",
-  "bg-[#e9e7ff] text-ink",
+  "bg-[#ffe8da] text-ink",
   "bg-ink-2 text-white",
 ];
 export function Cases() {
@@ -177,7 +177,7 @@ export function Cases() {
               <StaggerItem key={c.title}
                 className={`${c.size === "big" ? "sm:col-span-2 lg:row-span-2" : c.size === "wide" ? "sm:col-span-2 lg:col-span-4" : ""}`}>
                 <button type="button" onClick={(e) => { opener.current = e.currentTarget; setOpen(i); }}
-                  className={`group relative flex h-full w-full flex-col overflow-hidden rounded-3xl p-6 text-left transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(15,14,41,0.5)] sm:p-7 ${tileStyle[i]}`}>
+                  className={`group relative flex h-full w-full flex-col overflow-hidden rounded-3xl p-6 text-left transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(28,28,34,0.5)] sm:p-7 ${tileStyle[i]}`}>
                   {c.size === "big" && <div aria-hidden="true" className="absolute inset-0 bg-blueprint opacity-60" />}
                   <span className={`relative w-fit rounded-full px-3 py-1 text-xs font-semibold ${dark ? "bg-white/10 text-signal-2" : "bg-signal-deep/10 text-signal-deep"}`}>{c.tag}</span>
                   <h3 className={`relative mt-4 font-display font-bold ${c.size === "big" ? "text-3xl sm:text-4xl" : "text-xl"}`}>{c.title}</h3>
@@ -255,7 +255,7 @@ export function Plans({ full = false }: { full?: boolean }) {
       {plans.map((p) => (
         <StaggerItem key={p.name} className="h-full">
           <div className={`relative flex h-full flex-col rounded-3xl p-7 sm:p-8 ${p.featured
-            ? "bg-ink text-white shadow-[0_40px_80px_-40px_rgba(79,70,200,0.7)] ring-1 ring-signal/40"
+            ? "bg-ink text-white shadow-[0_40px_80px_-40px_rgba(194,65,12,0.7)] ring-1 ring-signal/40"
             : "border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-signal-deep/40"}`}>
             {p.featured && <div aria-hidden="true" className="absolute inset-0 rounded-3xl bg-blueprint opacity-50" />}
             <div className="relative flex items-center gap-3">

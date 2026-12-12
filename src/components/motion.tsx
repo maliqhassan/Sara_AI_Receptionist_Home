@@ -92,9 +92,9 @@ export function Counter({ value, prefix = "", suffix = "", duration = 1.6, class
 
 /* Magnetic: a button or link that leans toward the cursor, with a shimmer and a glow on hover. */
 const variants = {
-  primary: "bg-flare text-ink hover:shadow-[0_10px_40px_-8px_rgba(62,213,152,0.7)]",
-  flare: "bg-white text-ink hover:bg-flare-2 hover:shadow-[0_10px_40px_-8px_rgba(168,240,207,0.55)]",
-  dark: "bg-ink text-white hover:shadow-[0_10px_40px_-10px_rgba(15,14,41,0.6)]",
+  primary: "bg-flare text-ink hover:shadow-[0_10px_40px_-8px_rgba(255,106,26,0.6)]",
+  flare: "bg-white text-ink hover:bg-flare-2 hover:shadow-[0_10px_40px_-8px_rgba(255,180,138,0.55)]",
+  dark: "bg-ink text-white hover:shadow-[0_10px_40px_-10px_rgba(28,28,34,0.6)]",
   ghost: "bg-white/5 text-white ring-1 ring-inset ring-white/20 hover:bg-white/10",
   "ghost-light": "bg-white text-ink ring-1 ring-inset ring-line hover:ring-signal-deep/40",
 };
@@ -144,7 +144,7 @@ export function SpotlightCard({ children, className = "", tone = "dark", tilt = 
     px.set(fx); py.set(fy);
   };
   const leave = () => { px.set(0.5); py.set(0.5); };
-  const glow = tone === "dark" ? "rgba(142,162,255,0.22)" : "rgba(59,79,199,0.10)";
+  const glow = tone === "dark" ? "rgba(255,106,26,0.2)" : "rgba(194,65,12,0.10)";
   return (
     <motion.div ref={ref} onPointerMove={move} onPointerLeave={leave}
       style={tilt && !reduce ? { rotateX: rx, rotateY: ry, transformPerspective: 900 } : undefined}

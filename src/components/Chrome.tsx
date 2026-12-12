@@ -70,7 +70,7 @@ export function CallDialog() {
         {!open && (
           <motion.button type="button" onClick={openCall} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }} transition={{ duration: 0.5, ease: EASE, delay: 0.8 }}
-            className="fixed bottom-6 right-6 z-40 hidden h-12 items-center gap-2.5 rounded-full bg-ink px-5 font-semibold text-white shadow-[0_18px_50px_-12px_rgba(15,14,41,0.6)] ring-1 ring-white/10 hover:bg-ink-3 sm:inline-flex">
+            className="fixed bottom-6 right-6 z-40 hidden h-12 items-center gap-2.5 rounded-full bg-ink px-5 font-semibold text-white shadow-[0_18px_50px_-12px_rgba(28,28,34,0.6)] ring-1 ring-white/10 hover:bg-ink-3 sm:inline-flex">
             <span className="relative flex size-2.5">
               <span className="absolute inline-flex size-full rounded-full bg-flare animate-ping-soft" />
               <span className="relative inline-flex size-2.5 rounded-full bg-flare" />

@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
-/* Larkspur design tokens. The colours come from the logo (/favicon.svg): its deep indigo tile is the ink, its
-   green bars are the main accent and the colour of the main actions ("flare"), and a calm periwinkle blue
-   ("signal") is the supporting colour for Iris's speech, tags and highlights. */
+/* Design tokens: graphite, tangerine and white. Graphite is the ink and the dark sections, tangerine is the main
+   accent and the colour of the main actions ("flare"), and a softer peach ("signal") supports it for Iris's speech,
+   tags and highlights. Dark text always sits on the orange buttons, because white text on tangerine is hard to read.
+   The logo (/favicon.svg, Logo.tsx) keeps its own colours. */
 @theme {
-  --color-ink: #0d0c27;
-  --color-ink-2: #17163a;
-  --color-ink-3: #25245c;
-  --color-signal: #8ea2ff;
-  --color-signal-2: #d2dbff;
-  --color-signal-deep: #3b4fc7;
-  --color-flare: #3ed598;
-  --color-flare-2: #a8f0cf;
-  --color-flare-deep: #0d7a50;
-  --color-paper: #f4f6f9;
-  --color-line: #e1e5ee;
-  --color-muted: #555b74;
-  --color-mist: #aab1cf;
+  --color-ink: #1c1c22;
+  --color-ink-2: #26262e;
+  --color-ink-3: #34343e;
+  --color-signal: #ffa76b;
+  --color-signal-2: #ffd9bf;
+  --color-signal-deep: #b4410e;
+  --color-flare: #ff6a1a;
+  --color-flare-2: #ffb48a;
+  --color-flare-deep: #c2410c;
+  --color-paper: #f7f7f8;
+  --color-line: #e5e5e8;
+  --color-muted: #5c5c66;
+  --color-mist: #a5a5ae;
 
   --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -62,31 +63,31 @@
   background: linear-gradient(100deg, var(--color-flare-2) 0%, var(--color-flare) 70%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-/* On light backgrounds the light green would wash out, so the gradient runs through the deeper greens. */
+/* On light backgrounds the light orange would wash out, so the gradient runs through the deeper oranges. */
 @utility text-gradient-deep {
-  background: linear-gradient(100deg, var(--color-flare-deep) 0%, #139462 100%);
+  background: linear-gradient(100deg, var(--color-flare-deep) 0%, #e8590c 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
 @utility text-outline {
-  color: transparent; -webkit-text-stroke: 1.5px var(--stroke, rgba(142, 162, 255, 0.55));
+  color: transparent; -webkit-text-stroke: 1.5px var(--stroke, rgba(255, 106, 26, 0.55));
 }
 
 /* Grid textures: the blueprint grid on dark sections, a faint grid on light ones. */
 @utility bg-blueprint {
   background-color: var(--color-ink);
   background-image:
-    linear-gradient(rgba(142, 162, 255, 0.10) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(142, 162, 255, 0.10) 1px, transparent 1px),
-    linear-gradient(rgba(142, 162, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(142, 162, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
   background-position: -1px -1px;
 }
 @utility bg-grid-light {
   background-image:
-    linear-gradient(rgba(23, 22, 58, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 22, 58, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(28, 28, 34, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 28, 34, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 

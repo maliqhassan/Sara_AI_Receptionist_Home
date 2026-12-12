@@ -120,7 +120,7 @@ export function ContactForm() {
   const described = (k: string) => (errors[k] ? { "aria-invalid": true as const, "aria-describedby": `f-${k}-err` } : {});
 
   return (
-    <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_40px_80px_-50px_rgba(15,14,41,0.35)] sm:p-9">
+    <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_40px_80px_-50px_rgba(28,28,34,0.35)] sm:p-9">
       <AnimatePresence mode="wait">
         {sent ? (
           <motion.div key="sent" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease: EASE }}

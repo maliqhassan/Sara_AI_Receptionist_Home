@@ -3,7 +3,7 @@
 /* Design tokens: graphite, tangerine and white. Graphite is the ink and the dark sections, tangerine is the main
    accent and the colour of the main actions ("flare"), and a softer peach ("signal") supports it for Iris's speech,
    tags and highlights. Dark text always sits on the orange buttons, because white text on tangerine is hard to read.
-   The logo (/favicon.svg, Logo.tsx) keeps its own colours. */
+   The logo (/favicon.svg, Logo.tsx) uses the same colours: graphite tile, white and tangerine bars. */
 @theme {
   --color-ink: #1c1c22;
   --color-ink-2: #26262e;

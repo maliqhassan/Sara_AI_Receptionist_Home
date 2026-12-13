@@ -69,6 +69,17 @@ export default function LiveCall({ compact = false, onEnded }: { compact?: boole
     tick();
   };
 
+  // The servers that help the browser and the agent find each other through home and office routers (STUN, and
+  // a TURN relay when one is set up). The agent's server says which to use; Google's free STUN if it can't be asked.
+  const iceServers = async (): Promise<RTCIceServer[]> => {
+    try {
+      const res = await fetch(site.demoCallUrl, { signal: AbortSignal.timeout(3000) });
+      const list = (await res.json())?.iceServers;
+      if (Array.isArray(list)) return list as RTCIceServer[];
+    } catch { /* fall through */ }
+    return [{ urls: "stun:stun.l.google.com:19302" }];
+  };
+
   const start = async () => {
     if (running && running !== self.current) running.stop("Call moved to the other window.");
     running = self.current;
@@ -81,7 +92,7 @@ export default function LiveCall({ compact = false, onEnded }: { compact?: boole
       return;
     }
     setStatus("Connecting…");
-    const conn = (pc.current = new RTCPeerConnection());
+    const conn = (pc.current = new RTCPeerConnection({ iceServers: await iceServers() }));
     conn.addTransceiver(mic.current.getAudioTracks()[0], { direction: "sendrecv" });
     conn.ontrack = (e) => hear(e.streams[0] || new MediaStream([e.track]));
     let live = false;

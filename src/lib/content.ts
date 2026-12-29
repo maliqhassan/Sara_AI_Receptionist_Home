@@ -7,7 +7,7 @@ export const hero = {
   highlight: ["answered."],
   intro:
     "Larkspur gives your clinic Iris, an AI receptionist who books appointments into your practice system, answers patients' questions and takes messages, whenever your team can't pick up.",
-  note: "Built for UK private clinics. Patient data stays in the UK.",
+  note: "Built for UK private clinics. Patient data is stored in London.",
 };
 
 // The hero's call card: a looping example call (fictional clinic and patient)
@@ -139,13 +139,13 @@ export const portal = {
 // Why us / patient data (dark)
 export const why = {
   eyebrow: "Patient data",
-  title: "Looked after properly, on our own servers.",
-  highlight: ["our", "own", "servers."],
+  title: "Looked after properly, in our own secure cloud.",
+  highlight: ["own", "secure", "cloud."],
   intro: "Clinics trust us with their patients' calls. This is how we keep that trust.",
   items: [
     { icon: "badge", title: "Callers always know", text: "Iris says she's a virtual assistant at the start of every call." },
-    { icon: "server", title: "No outside AI companies", text: "Iris runs on our own servers. Calls are never sent to third-party AI services." },
-    { icon: "map", title: "Hosted in the UK", text: "Patient data stays on servers in the United Kingdom." },
+    { icon: "server", title: "AI we can name", text: "Iris runs in our own Amazon Web Services account. When she needs help understanding a caller, she uses Anthropic's Claude through Amazon's service, which doesn't keep calls or use them to train AI." },
+    { icon: "map", title: "Stored in the UK", text: "Recordings, transcripts and bookings are stored on Amazon servers in London." },
     { icon: "lock", title: "Each clinic kept apart", text: "Every clinic's calls and bookings are stored separately. Logins only see their own clinic." },
     { icon: "trash", title: "Transcripts don't pile up", text: "Deleted automatically after 90 days, or sooner if you choose." },
     { icon: "file", title: "A proper agreement", text: "Every clinic signs a data processing agreement before Iris answers a call." },
@@ -154,7 +154,7 @@ export const why = {
     { value: 24, suffix: "/7", label: "answering, every day" },
     { value: 2, suffix: "", label: "callers at once, per clinic" },
     { value: 90, suffix: " days", label: "then transcripts are deleted" },
-    { value: 0, suffix: "", label: "outside AI companies" },
+    { value: 0, suffix: "", label: "calls used to train AI" },
   ],
 };
 
@@ -214,7 +214,7 @@ export const plans = [
 export const everyPlan = [
   ["Set-up done for you", "We connect your system, load your answers and give you a routing number."],
   ["No long contract", "Month to month. Stop with a month's notice."],
-  ["UK data, kept apart", "Patient data stays on our UK servers, separate for every clinic."],
+  ["UK data, kept apart", "Patient data is stored in London, separate for every clinic."],
   ["Two calls at once", "Iris can answer two callers at the same time for each clinic."],
   ["Clear about being AI", "Iris tells every caller she's a virtual assistant."],
   ["Improves with you", "The portal shows what patients asked that Iris couldn't answer yet."],

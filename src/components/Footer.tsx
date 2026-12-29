@@ -47,7 +47,7 @@ export default function Footer() {
       </div>
       <div className="container-x relative flex flex-col gap-2 border-t border-white/10 py-6 text-sm sm:flex-row sm:gap-6">
         <span>© {year} {site.legalName}{site.companyNumber && ` · Company number ${site.companyNumber}`}</span>
-        <span>UK servers. No outside AI companies.</span>
+        <span>Hosted in London on Amazon Web Services.</span>
       </div>
     </footer>
   );

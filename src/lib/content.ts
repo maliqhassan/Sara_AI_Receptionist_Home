@@ -144,7 +144,7 @@ export const why = {
   intro: "Clinics trust us with their patients' calls. This is how we keep that trust.",
   items: [
     { icon: "badge", title: "Callers always know", text: "Iris says she's a virtual assistant at the start of every call." },
-    { icon: "server", title: "AI we can name", text: "Iris runs in our own Amazon Web Services account. When she needs help understanding a caller, she uses Anthropic's Claude through Amazon's service, which doesn't keep calls or use them to train AI." },
+    { icon: "server", title: "AI we can name", text: "Iris runs in our own Amazon Web Services account. When she needs help understanding a caller, she uses Anthropic's Claude through Amazon Bedrock, so Anthropic never sees your calls." },
     { icon: "map", title: "Stored in the UK", text: "Recordings, transcripts and bookings are stored on Amazon servers in London." },
     { icon: "lock", title: "Each clinic kept apart", text: "Every clinic's calls and bookings are stored separately. Logins only see their own clinic." },
     { icon: "trash", title: "Transcripts don't pile up", text: "Deleted automatically after 90 days, or sooner if you choose." },

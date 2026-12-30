@@ -49,7 +49,10 @@ Netlify or a UK web server). Settings on the host:
   `clinics/website_demo.py` ("pricing" topic), so the website and the phone agent say the same thing
 - `src/app/privacy/page.tsx`: have the privacy notice checked; confirm the 24-month retention period
 - Claims to confirm are true on launch day:
-  - "Hosted in the UK" and "No outside AI companies": the Iris server must be in the UK, with no outside AI service
+  - "Hosted in London" and "AI we can name": the Iris server must be in London, and Claude must be used through
+    Amazon Bedrock in our own AWS account (`SARA_CLAUDE=bedrock`). If Iris uses Anthropic's API directly instead,
+    change "through Amazon Bedrock, so Anthropic never sees your calls" in `src/lib/content.ts`
+  - "0 calls used to train AI" (`src/lib/content.ts`): confirm it against the AWS and Anthropic terms that apply
   - "Live in about two weeks", "2 callers at once", "transcripts deleted after 90 days"
   - "We reply within one working day", "a 20-minute call", "no commitment and no card details"
 

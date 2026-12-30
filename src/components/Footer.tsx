@@ -20,7 +20,7 @@ export default function Footer() {
           <Logo size={32} />
           <p className="mt-5 leading-relaxed">
             Iris, the AI receptionist for UK private clinics. She answers when your team can&apos;t, books into your
-            practice system and keeps patient data in the UK.
+            practice system and stores patient data in London.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <TalkButton />
